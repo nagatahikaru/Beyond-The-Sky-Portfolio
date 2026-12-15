@@ -1,0 +1,142 @@
+/* BEYOND THE SKY 作品ページ（.md を Markdown PDF で書き出した HTML 用）
+   色はタイトル画面の夕方の空：濃い紺の地、見出しは空色、強調は夕日の金色 */
+:root {
+  --bg: #0E1A2B;          /* 地（夜に近い空） */
+  --bg-card: #15263D;     /* 表・コードの地 */
+  --line: #2A4263;        /* 罫線 */
+  --text: #E6EEF7;        /* 本文 */
+  --text-sub: #A9BBD1;    /* 補足 */
+  --sky: #7CC8F2;         /* 見出し（空色） */
+  --gold: #F2B54A;        /* 強調（夕日） */
+  --code: #0A1422;        /* コードの地 */
+}
+
+* { box-sizing: border-box; }
+
+html { background: var(--bg); }
+
+body {
+  margin: 0 auto;
+  padding: 32px 24px 64px;
+  max-width: 960px;                                   /* 本文の幅 */
+  font-family: "Noto Sans JP", "Yu Gothic", "Meiryo", sans-serif;
+  font-size: 16px;
+  line-height: 1.8;
+  color: var(--text);
+  background: var(--bg);
+}
+
+/* 画像・GIF：幅いっぱい、角を少し丸く */
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 16px 0;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+}
+
+/* 題名 */
+h1 {
+  margin: 24px 0 8px;
+  font-size: 44px;
+  letter-spacing: 0.12em;
+  color: #FFFFFF;
+  border: none;
+}
+
+/* 大きな見出し：下に、空色から金色へ変わる線 */
+h2 {
+  margin: 56px 0 20px;
+  padding-bottom: 8px;
+  font-size: 28px;
+  color: var(--sky);
+  border-bottom: 2px solid var(--sky);
+  border-image: linear-gradient(90deg, var(--sky), var(--gold)) 1;
+}
+
+/* 小さな見出し：左に金色の線 */
+h3 {
+  margin: 40px 0 12px;
+  padding-left: 12px;
+  font-size: 21px;
+  color: #FFFFFF;
+  border-left: 4px solid var(--gold);
+}
+
+p, li { color: var(--text); }
+strong { color: var(--gold); }
+a { color: var(--sky); }
+a:hover { color: var(--gold); }
+
+/* 題名の下の紹介文と、いちばん下の 1 行 */
+.lead { font-size: 18px; color: var(--text-sub); }
+.footer { margin-top: 48px; font-size: 13px; color: var(--text-sub); text-align: center; }
+
+hr {
+  margin: 48px 0;
+  border: none;
+  border-top: 1px solid var(--line);
+}
+
+/* 表：狭い画面では横に流す */
+table {
+  display: block;
+  width: 100%;
+  overflow-x: auto;
+  margin: 16px 0;
+  border-collapse: collapse;
+}
+th, td {
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+th {
+  color: var(--sky);
+  background: var(--bg-card);
+  white-space: nowrap;
+}
+td { background: rgba(21, 38, 61, 0.45); }
+
+/* コード */
+code {
+  padding: 1px 6px;
+  border-radius: 4px;
+  font-family: "Consolas", "BIZ UDGothic", monospace;
+  font-size: 0.9em;
+  color: var(--gold);
+  background: var(--bg-card);
+}
+pre {
+  overflow-x: auto;
+  margin: 16px 0;
+  padding: 16px 18px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--code);
+  line-height: 1.6;
+}
+pre code {
+  padding: 0;
+  color: var(--text);
+  background: none;
+  font-size: 14px;
+}
+
+blockquote {
+  margin: 16px 0;
+  padding: 8px 16px;
+  border-left: 4px solid var(--sky);
+  color: var(--text-sub);
+  background: var(--bg-card);
+}
+
+/* スマートフォン */
+@media (max-width: 600px) {
+  body { padding: 20px 16px 48px; font-size: 15px; }
+  h1 { font-size: 32px; }
+  h2 { font-size: 23px; }
+  h3 { font-size: 18px; }
+}
