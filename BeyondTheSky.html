@@ -1,0 +1,1007 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>BeyondTheSky.md</title>
+<meta http-equiv="Content-type" content="text/html;charset=UTF-8">
+
+<style>
+/* https://github.com/microsoft/vscode/blob/master/extensions/markdown-language-features/media/markdown.css */
+/*---------------------------------------------------------------------------------------------
+ *  Copyright (c) Microsoft Corporation. All rights reserved.
+ *  Licensed under the MIT License. See License.txt in the project root for license information.
+ *--------------------------------------------------------------------------------------------*/
+
+body {
+	font-family: var(--vscode-markdown-font-family, -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif);
+	font-size: var(--vscode-markdown-font-size, 14px);
+	padding: 0 26px;
+	line-height: var(--vscode-markdown-line-height, 22px);
+	word-wrap: break-word;
+}
+
+#code-csp-warning {
+	position: fixed;
+	top: 0;
+	right: 0;
+	color: white;
+	margin: 16px;
+	text-align: center;
+	font-size: 12px;
+	font-family: sans-serif;
+	background-color:#444444;
+	cursor: pointer;
+	padding: 6px;
+	box-shadow: 1px 1px 1px rgba(0,0,0,.25);
+}
+
+#code-csp-warning:hover {
+	text-decoration: none;
+	background-color:#007acc;
+	box-shadow: 2px 2px 2px rgba(0,0,0,.25);
+}
+
+body.scrollBeyondLastLine {
+	margin-bottom: calc(100vh - 22px);
+}
+
+body.showEditorSelection .code-line {
+	position: relative;
+}
+
+body.showEditorSelection .code-active-line:before,
+body.showEditorSelection .code-line:hover:before {
+	content: "";
+	display: block;
+	position: absolute;
+	top: 0;
+	left: -12px;
+	height: 100%;
+}
+
+body.showEditorSelection li.code-active-line:before,
+body.showEditorSelection li.code-line:hover:before {
+	left: -30px;
+}
+
+.vscode-light.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.15);
+}
+
+.vscode-light.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.40);
+}
+
+.vscode-light.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-dark.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.4);
+}
+
+.vscode-dark.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.60);
+}
+
+.vscode-dark.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-high-contrast.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 160, 0, 0.7);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 160, 0, 1);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+img {
+	max-width: 100%;
+	max-height: 100%;
+}
+
+a {
+	text-decoration: none;
+}
+
+a:hover {
+	text-decoration: underline;
+}
+
+a:focus,
+input:focus,
+select:focus,
+textarea:focus {
+	outline: 1px solid -webkit-focus-ring-color;
+	outline-offset: -1px;
+}
+
+hr {
+	border: 0;
+	height: 2px;
+	border-bottom: 2px solid;
+}
+
+h1 {
+	padding-bottom: 0.3em;
+	line-height: 1.2;
+	border-bottom-width: 1px;
+	border-bottom-style: solid;
+}
+
+h1, h2, h3 {
+	font-weight: normal;
+}
+
+table {
+	border-collapse: collapse;
+}
+
+table > thead > tr > th {
+	text-align: left;
+	border-bottom: 1px solid;
+}
+
+table > thead > tr > th,
+table > thead > tr > td,
+table > tbody > tr > th,
+table > tbody > tr > td {
+	padding: 5px 10px;
+}
+
+table > tbody > tr + tr > td {
+	border-top: 1px solid;
+}
+
+blockquote {
+	margin: 0 7px 0 5px;
+	padding: 0 16px 0 10px;
+	border-left-width: 5px;
+	border-left-style: solid;
+}
+
+code {
+	font-family: Menlo, Monaco, Consolas, "Droid Sans Mono", "Courier New", monospace, "Droid Sans Fallback";
+	font-size: 1em;
+	line-height: 1.357em;
+}
+
+body.wordWrap pre {
+	white-space: pre-wrap;
+}
+
+pre:not(.hljs),
+pre.hljs code > div {
+	padding: 16px;
+	border-radius: 3px;
+	overflow: auto;
+}
+
+pre code {
+	color: var(--vscode-editor-foreground);
+	tab-size: 4;
+}
+
+/** Theming */
+
+.vscode-light pre {
+	background-color: rgba(220, 220, 220, 0.4);
+}
+
+.vscode-dark pre {
+	background-color: rgba(10, 10, 10, 0.4);
+}
+
+.vscode-high-contrast pre {
+	background-color: rgb(0, 0, 0);
+}
+
+.vscode-high-contrast h1 {
+	border-color: rgb(0, 0, 0);
+}
+
+.vscode-light table > thead > tr > th {
+	border-color: rgba(0, 0, 0, 0.69);
+}
+
+.vscode-dark table > thead > tr > th {
+	border-color: rgba(255, 255, 255, 0.69);
+}
+
+.vscode-light h1,
+.vscode-light hr,
+.vscode-light table > tbody > tr + tr > td {
+	border-color: rgba(0, 0, 0, 0.18);
+}
+
+.vscode-dark h1,
+.vscode-dark hr,
+.vscode-dark table > tbody > tr + tr > td {
+	border-color: rgba(255, 255, 255, 0.18);
+}
+
+</style>
+
+<style>
+/* Tomorrow Theme */
+/* http://jmblog.github.com/color-themes-for-google-code-highlightjs */
+/* Original theme - https://github.com/chriskempson/tomorrow-theme */
+
+/* Tomorrow Comment */
+.hljs-comment,
+.hljs-quote {
+	color: #8e908c;
+}
+
+/* Tomorrow Red */
+.hljs-variable,
+.hljs-template-variable,
+.hljs-tag,
+.hljs-name,
+.hljs-selector-id,
+.hljs-selector-class,
+.hljs-regexp,
+.hljs-deletion {
+	color: #c82829;
+}
+
+/* Tomorrow Orange */
+.hljs-number,
+.hljs-built_in,
+.hljs-builtin-name,
+.hljs-literal,
+.hljs-type,
+.hljs-params,
+.hljs-meta,
+.hljs-link {
+	color: #f5871f;
+}
+
+/* Tomorrow Yellow */
+.hljs-attribute {
+	color: #eab700;
+}
+
+/* Tomorrow Green */
+.hljs-string,
+.hljs-symbol,
+.hljs-bullet,
+.hljs-addition {
+	color: #718c00;
+}
+
+/* Tomorrow Blue */
+.hljs-title,
+.hljs-section {
+	color: #4271ae;
+}
+
+/* Tomorrow Purple */
+.hljs-keyword,
+.hljs-selector-tag {
+	color: #8959a8;
+}
+
+.hljs {
+	display: block;
+	overflow-x: auto;
+	color: #4d4d4c;
+	padding: 0.5em;
+}
+
+.hljs-emphasis {
+	font-style: italic;
+}
+
+.hljs-strong {
+	font-weight: bold;
+}
+</style>
+
+<style>
+/*
+ * Markdown PDF CSS
+ */
+
+ body {
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif, "Meiryo";
+	padding: 0 12px;
+}
+
+pre {
+	background-color: #f8f8f8;
+	border: 1px solid #cccccc;
+	border-radius: 3px;
+	overflow-x: auto;
+	white-space: pre-wrap;
+	overflow-wrap: break-word;
+}
+
+pre:not(.hljs) {
+	padding: 23px;
+	line-height: 19px;
+}
+
+blockquote {
+	background: rgba(127, 127, 127, 0.1);
+	border-color: rgba(0, 122, 204, 0.5);
+}
+
+.emoji {
+	height: 1.4em;
+}
+
+code {
+	font-size: 14px;
+	line-height: 19px;
+}
+
+/* for inline code */
+:not(pre):not(.hljs) > code {
+	color: #C9AE75; /* Change the old color so it seems less like an error */
+	font-size: inherit;
+}
+
+/* Page Break : use <div class="page"/> or <div class="page"></div> to insert page break
+-------------------------------------------------------- */
+.page {
+	page-break-after: always;
+}
+
+</style>
+
+<script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
+</head>
+<body>
+  <script>
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: document.body.classList.contains('vscode-dark') || document.body.classList.contains('vscode-high-contrast')
+          ? 'dark'
+          : 'default'
+    });
+  </script>
+<link rel="stylesheet" href="style.css">
+<img src="sprite/Titer.png" alt="BEYOND THE SKY タイトル画面">
+<h1 id="beyond-the-sky">BEYOND THE SKY</h1>
+<p class="lead">雲の上を飛び、敵の戦闘機と撃ち合う 3D フライトシューティング。<br>空気の薄さ・雲・嵐まで計算した空で、自分の腕と機体の改造で作戦を成功させる。</p>
+<img src="movie/battle.gif" alt="町の上空で敵をロックし、ミサイルを撃って旋回する様子">
+<table>
+<thead>
+<tr>
+<th>学校</th>
+<th>河原電子ビジネス専門学校　ゲームクリエイター科（28 卒）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>氏名</td>
+<td>永田 晄</td>
+</tr>
+<tr>
+<td>GitHub</td>
+<td><a href="https://github.com/nagatahikaru/Job-hunting_Beyond_the_Sky.git">nagatahikaru / Job-hunting_Beyond_the_Sky</a></td>
+</tr>
+</tbody>
+</table>
+<br>
+<h2 id="目次">目次</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align:center">No.</th>
+<th>セクション</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center">1</td>
+<td><a href="#intro">自己紹介</a></td>
+</tr>
+<tr>
+<td style="text-align:center">2</td>
+<td><a href="#overview">作品概要</a></td>
+</tr>
+<tr>
+<td style="text-align:center">3</td>
+<td><a href="#game">ゲーム紹介</a></td>
+</tr>
+<tr>
+<td style="text-align:center">4</td>
+<td><a href="#code">担当コード</a></td>
+</tr>
+<tr>
+<td style="text-align:center">5</td>
+<td><a href="#tech">技術紹介</a></td>
+</tr>
+<tr>
+<td style="text-align:center">6</td>
+<td><a href="#future">今後の実装予定</a></td>
+</tr>
+</tbody>
+</table>
+<br>
+<hr>
+<p><a id="intro"></a></p>
+<h2 id="1-自己紹介">1. 自己紹介</h2>
+<table>
+<thead>
+<tr>
+<th>項目</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>名前</td>
+<td>永田 晄</td>
+</tr>
+<tr>
+<td>学校</td>
+<td>河原電子ビジネス専門学校　ゲームクリエイター科</td>
+</tr>
+<tr>
+<td>目指す職種</td>
+<td>（ここに書く：例）ゲームプログラマー</td>
+</tr>
+<tr>
+<td>得意なこと</td>
+<td>（ここに書く：例）ゲームの仕組みを、数字と計算で作ること</td>
+</tr>
+<tr>
+<td>ひとこと</td>
+<td>（ここに書く）</td>
+</tr>
+</tbody>
+</table>
+<br>
+<hr>
+<p><a id="overview"></a></p>
+<h2 id="2-作品概要">2. 作品概要</h2>
+<table>
+<thead>
+<tr>
+<th>項目</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>タイトル</td>
+<td>BEYOND THE SKY</td>
+</tr>
+<tr>
+<td>ジャンル</td>
+<td>3D フライトシューティング</td>
+</tr>
+<tr>
+<td>プレイ人数</td>
+<td>1 人</td>
+</tr>
+<tr>
+<td>遊ぶ機械</td>
+<td>Windows PC（ゲームパッド）</td>
+</tr>
+<tr>
+<td>開発環境</td>
+<td>C++ / HLSL、DirectX 12、学校のエンジン k2EngineLow、Visual Studio 2022</td>
+</tr>
+<tr>
+<td>制作人数</td>
+<td>（ここに書く）</td>
+</tr>
+<tr>
+<td>制作期間</td>
+<td>（ここに書く）</td>
+</tr>
+<tr>
+<td>コードの量</td>
+<td>ゲームの C++ 166 ファイル（約 17,000 行）＋ 自作のシェーダー（波打つ海 など）</td>
+</tr>
+</tbody>
+</table>
+<h3 id="どんなゲームか">どんなゲームか</h3>
+<ul>
+<li>夕方の空や雲の上を、戦闘機で飛びます。敵の編隊を探して、ミサイルと機関砲で全機撃墜すれば作戦成功です。</li>
+<li>空は「見た目だけ」ではありません。
+<ul>
+<li>高く上がるほど空気が薄くなり、エンジンの力と翼の効きが落ちます。</li>
+<li>雲の中では氷が付き、嵐の中では雨と雷で視界が悪くなります。</li>
+</ul>
+</li>
+<li>敵もただ向かってくるのではなく、持ち場を巡回して探し、見つけたら仲間に知らせて、囲んできます。</li>
+</ul>
+<br>
+<hr>
+<p><a id="game"></a></p>
+<h2 id="3-ゲーム紹介">3. ゲーム紹介</h2>
+<h3 id="遊びの流れ">遊びの流れ</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align:center">順番</th>
+<th>画面</th>
+<th>すること</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center">1</td>
+<td>タイトル</td>
+<td>A を押すと、戦闘機が加速して飛び去り、カメラが後ろへ回り込んで見送る</td>
+</tr>
+<tr>
+<td style="text-align:center">2</td>
+<td>ミッション選択</td>
+<td>後ろに、選んだステージの空撮が流れる。切り替えると、フェードで次の空撮へ</td>
+</tr>
+<tr>
+<td style="text-align:center">3</td>
+<td>ブリーフィング</td>
+<td>作戦の目標と、失敗の条件を読む</td>
+</tr>
+<tr>
+<td style="text-align:center">4</td>
+<td>整備場</td>
+<td>機体の性能（旋回・耐久・スピード）と、特別なミサイルを選ぶ</td>
+</tr>
+<tr>
+<td style="text-align:center">5</td>
+<td>出撃</td>
+<td>敵を探して、撃ち合う。ポーズから、作戦の状況の確認とやり直しができる</td>
+</tr>
+<tr>
+<td style="text-align:center">6</td>
+<td>リザルト</td>
+<td>結果に合わせて、後ろの場面が変わる（空を飛ぶ機体・墜落現場・基地で反省文・作戦報告書）</td>
+</tr>
+</tbody>
+</table>
+<img src="sprite/missionselect.png" alt="ミッション選択の画面。後ろに、選んだステージの空撮が流れる">
+<img src="sprite/hangar.png" alt="整備場の画面。機体の性能とミサイルを選び、出撃の使用料を確かめる">
+<h3 id="操作">操作</h3>
+<table>
+<thead>
+<tr>
+<th>ボタン</th>
+<th>動き</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>左スティック</td>
+<td>機首の上げ下げ・傾ける</td>
+</tr>
+<tr>
+<td>LB / RB</td>
+<td>機首を左右に向ける（同時押しで、翼を水平に戻す）</td>
+</tr>
+<tr>
+<td>RT / LT</td>
+<td>加速 ／ 減速（RT＋LT＋スティックで急旋回）</td>
+</tr>
+<tr>
+<td>B</td>
+<td>ミサイル</td>
+</tr>
+<tr>
+<td>A</td>
+<td>機関砲</td>
+</tr>
+<tr>
+<td>X ／ Y</td>
+<td>ミサイルの種類を変える ／ 狙う敵を変える</td>
+</tr>
+<tr>
+<td>右スティック</td>
+<td>まわりを見る（押し込みで、視点を変える）</td>
+</tr>
+<tr>
+<td>左右のスティック同時押し</td>
+<td>フレア（追ってくるミサイルをそらす）</td>
+</tr>
+<tr>
+<td>START</td>
+<td>ポーズ</td>
+</tr>
+</tbody>
+</table>
+<h3 id="ステージとミッション">ステージとミッション</h3>
+<table>
+<thead>
+<tr>
+<th>ステージ</th>
+<th>特徴</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>海</td>
+<td>波打つ海の上で戦う。いちばん基本のステージ</td>
+</tr>
+<tr>
+<td>山</td>
+<td>3,000 m の尾根と、川が下る谷。地面すれすれを飛ぶと、山に隠れられる</td>
+</tr>
+<tr>
+<td>町</td>
+<td>ビルが立ち並ぶ町。高いビルの間を抜けて飛ぶ</td>
+</tr>
+<tr>
+<td>山と町</td>
+<td>山に囲まれた谷の町</td>
+</tr>
+<tr>
+<td>ランダム</td>
+<td>地形は決めたまま、敵の数・強さ・天気が出撃のたびに変わる</td>
+</tr>
+<tr>
+<td>チュートリアル</td>
+<td>飛び方・ミサイル・よけ方を、順番に練習する</td>
+</tr>
+</tbody>
+</table>
+<img src="sprite/battle.png" alt="戦闘の画面。敵をロックして、ミサイルを撃ったところ">
+<img src="sprite/city.png" alt="町のステージ。ビル街の上空を、機体を傾けて飛ぶ">
+<h3 id="遊びどころ">遊びどころ</h3>
+<ul>
+<li><strong>特別なミサイル 3 種</strong>：よく曲がる HMM、4 機まで同時に狙う MLM、遠くから 2 発ずつ撃つ LRM。ミッションに合わせて選びます。</li>
+<li><strong>機体の改造と使用料</strong>：
+<ul>
+<li>改造は、出撃のたびに使用料がかかります。全部を最大にすると、高い成績を出さないとクレジットがマイナスになります。</li>
+<li>「強い機体で確実に勝つ」か「改造をおさえて稼ぐ」かを、自分で決めます。</li>
+</ul>
+</li>
+<li><strong>天気</strong>：雲・嵐・着氷。高い雲の中を長く飛ぶと、機体が傷みます。</li>
+<li><strong>無線</strong>：司令部と僚機が、敵の発見・ミサイルの接近・残りの数を、声と字幕で知らせます。</li>
+</ul>
+<img src="movie/missile.gif" alt="ミサイル警報が出て、旋回しながら雲へ逃げ込む様子">
+<br>
+<hr>
+<p><a id="code"></a></p>
+<h2 id="4-担当コード">4. 担当コード</h2>
+<p>（制作人数に合わせて、ここに書く。1 人で作った場合は「すべて」）</p>
+<table>
+<thead>
+<tr>
+<th>分野</th>
+<th>主なファイル</th>
+<th>役目</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>飛行</td>
+<td><code>FlightModel.cpp</code>、<code>EngineFlameout.cpp</code>、<code>PlayerPilot.cpp</code></td>
+<td>空気の濃さ・失速・エンジンの停止、操作の入力</td>
+</tr>
+<tr>
+<td>敵の AI</td>
+<td><code>AIPilot.cpp</code></td>
+<td>巡回・捜索・知らせ合い、追い方、ミサイルの撃ち方、山の回避</td>
+</tr>
+<tr>
+<td>武器</td>
+<td><code>WeaponSpec.cpp</code>、<code>WeaponSystem.cpp</code>、<code>Missile.cpp</code>、<code>MachineGun.cpp</code></td>
+<td>表で作る武器、ロック、先読みの誘導、フレア</td>
+</tr>
+<tr>
+<td>天気</td>
+<td><code>CloudField.cpp</code>、<code>CloudRenderer.cpp</code>、<code>WeatherStatus.cpp</code>、<code>StormField.cpp</code></td>
+<td>マップ全体の雲、着氷、嵐・雨・雷</td>
+</tr>
+<tr>
+<td>地形と海</td>
+<td><code>Terrain.cpp</code>、<code>GroundField.cpp</code>、<code>SeaSurface.cpp</code>、<code>sea.fx</code></td>
+<td>ステージ、地面の高さの表、波打つ海のシェーダー</td>
+</tr>
+<tr>
+<td>場面の流れ</td>
+<td><code>GameLoop.cpp</code>、<code>StateMachine.h</code></td>
+<td>画面のステートマシン、つなぎのロード、やり直し</td>
+</tr>
+<tr>
+<td>UI</td>
+<td><code>UIManager.cpp</code>、<code>UIMotion.cpp</code>、<code>Hud.cpp</code>、<code>PauseMenu.cpp</code>、<code>HangarUI.cpp</code></td>
+<td>UI の部品と動き、HUD、メニュー</td>
+</tr>
+<tr>
+<td>音</td>
+<td><code>SoundManager.cpp</code>、<code>FlightSound.cpp</code>、<code>RadioManager.cpp</code></td>
+<td>状況で変わる BGM、無線の声、ダッキング</td>
+</tr>
+<tr>
+<td>演出</td>
+<td><code>TitleBackground.cpp</code>、<code>CrashSite.cpp</code>、<code>BaseOffice.cpp</code>、<code>StagePreview.cpp</code></td>
+<td>タイトルの飛び去り、リザルトの背景、ステージの空撮</td>
+</tr>
+<tr>
+<td>ツール</td>
+<td>PowerShell・C# のスクリプト</td>
+<td>モデル（tkm）と絵（DDS）の生成、確認用の描画</td>
+</tr>
+</tbody>
+</table>
+<br>
+<hr>
+<p><a id="tech"></a></p>
+<h2 id="5-技術紹介">5. 技術紹介</h2>
+<blockquote>
+<p>コードは、実際のソースからの抜き出しです。長い所は、一部を省いています（<code>...</code>）。</p>
+</blockquote>
+<h3 id="5-1-高さで変わる空気とエンジンの停止">5-1. 高さで変わる空気と、エンジンの停止</h3>
+<p><strong>作ったもの</strong>：高く上がるほど空気が薄くなり、エンジンの力と翼の効きが落ちる。薄い空気の中で遅く飛び続けると、エンジンが止まる。</p>
+<p><strong>やり方</strong>：</p>
+<ul>
+<li>空気の濃さは、標準大気の式で出しています。高さ 11,000 m までは「べき乗の式」、それより上は「指数の式」です。</li>
+<li>エンジンは 4 つの状態（普通 → 空気が足りない → 停止 → かけ直し）を切り替えるステートマシンにしました。</li>
+</ul>
+<pre class="hljs"><code><div><span class="hljs-function"><span class="hljs-type">float</span> <span class="hljs-title">AirDensityRatio</span><span class="hljs-params">(<span class="hljs-type">float</span> altitude)</span>
+</span>{
+	<span class="hljs-type">const</span> <span class="hljs-type">float</span> h = (std::max)(altitude, <span class="hljs-number">0.0f</span>);
+	<span class="hljs-keyword">if</span> (h &lt;= TROPOPAUSE_ALT) <span class="hljs-keyword">return</span> std::<span class="hljs-built_in">pow</span>(<span class="hljs-number">1.0f</span> - TROPO_K * h, TROPO_EXP);
+	<span class="hljs-keyword">return</span> DENSITY_AT_TROPOPAUSE * std::<span class="hljs-built_in">exp</span>(-(h - TROPOPAUSE_ALT) / STRATO_SCALE);
+}
+</div></code></pre>
+<pre class="hljs"><code><div><span class="hljs-keyword">case</span> Stage::FlamedOut:
+	<span class="hljs-keyword">if</span> (m_timer &gt; <span class="hljs-number">0.0f</span>) m_timer -= dt;
+	<span class="hljs-keyword">if</span> (m_timer &lt;= <span class="hljs-number">0.0f</span> &amp;&amp; altitude &lt; altitude::RELIGHT_ALT) { m_stage = Stage::Relight; m_timer = RELIGHT_TIME; }   <span class="hljs-comment">// 空気が濃い所まで降りたら、かけ直す</span>
+	<span class="hljs-keyword">break</span>;
+</div></code></pre>
+<p><strong>工夫と理由</strong>：</p>
+<ul>
+<li>「高い所は有利」だけにならないよう、上がるほど不利になる仕組みにしました。これで、高さの取り合いに駆け引きが生まれます。</li>
+<li>関数は高さを引数で受け取る形にしました。自機・敵の AI・HUD の表示が、同じ式を使えます。</li>
+</ul>
+<br>
+<h3 id="5-2-波打つ海シェーダー">5-2. 波打つ海（シェーダー）</h3>
+<p><strong>作ったもの</strong>：遠くまで続く、うねる海。</p>
+<p><strong>やり方</strong>：</p>
+<ul>
+<li>頂点を動かさず、ピクセルシェーダーで、いくつもの波の「傾き」を足し合わせて法線を作っています。</li>
+<li>波の速さは、深い水の波の式（波長が長いほど速い）から決めました。</li>
+<li>遠くの細かい波は消して、ちらつきを防いでいます。</li>
+</ul>
+<pre class="hljs"><code><div>const float fade = saturate(1.0f - dist / (wavelength * WAVE_FADE_PER_LENGTH));   // 遠くの細かい波は消す
+...
+const float freq = sqrt(GRAVITY / (PI2 * wavelength)) * jitter;                     // 長い波ほど速い
+...
+// h = A·sin(位相)、A = 傾き / 波数  →  傾き = steep·dir·cos(位相)
+slope += dir * (steep * group * cos(phase) * fade);
+</div></code></pre>
+<p><strong>工夫と理由</strong>：海はマップ全体に広がるので、頂点を細かく割ると重くなります。ピクセルで計算すれば、頂点の数を増やさずに細かい波が出せます。</p>
+<br>
+<h3 id="5-3-マップ全体の雲マスの番号から作る">5-3. マップ全体の雲（マスの番号から作る）</h3>
+<p><strong>作ったもの</strong>：マップのどこへ飛んでも、雲がある空。</p>
+<p><strong>やり方</strong>：</p>
+<ul>
+<li>空をマス目に分けました。マスの番号から乱数の種を作り、その種から雲を作ります。</li>
+<li>近づいたマスだけ作り、しばらく使わないマスは捨てます（キャッシュ）。</li>
+</ul>
+<pre class="hljs"><code><div><span class="hljs-function"><span class="hljs-type">const</span> std::vector&lt;CloudVolume&gt;&amp; <span class="hljs-title">CloudField::GetCell</span><span class="hljs-params">(<span class="hljs-type">int</span> ix, <span class="hljs-type">int</span> iz)</span> <span class="hljs-type">const</span>
+</span>{
+	<span class="hljs-type">const</span> <span class="hljs-type">int64_t</span> key = <span class="hljs-built_in">CellKey</span>(ix, iz);
+	<span class="hljs-keyword">auto</span> it = m_cells.<span class="hljs-built_in">find</span>(key);
+	<span class="hljs-keyword">if</span> (it == m_cells.<span class="hljs-built_in">end</span>()) {
+		Cell cell;
+		<span class="hljs-built_in">BuildCell</span>(ix, iz, cell.volumes);   <span class="hljs-comment">// 初めて近づいたマス：番号から雲を作る（何度作っても同じ雲）</span>
+		it = m_cells.<span class="hljs-built_in">emplace</span>(key, std::<span class="hljs-built_in">move</span>(cell)).first;
+	}
+	it-&gt;second.lastUsed = m_time;
+	<span class="hljs-keyword">return</span> it-&gt;second.volumes;
+}
+</div></code></pre>
+<p><strong>工夫と理由</strong>：</p>
+<ul>
+<li>全部の雲を先に作ると、メモリも時間も足りません。</li>
+<li>同じ番号からは、いつも同じ雲ができます。だから、一度捨てたマスに戻ってきても、同じ空のままです。</li>
+</ul>
+<img src="sprite/clouds.png" alt="山の上空で、雲のあいだを抜けて飛ぶところ">
+<br>
+<h3 id="5-4-敵の-ai">5-4. 敵の AI</h3>
+<p><strong>作ったもの</strong>：持ち場を巡回して探し、見つけたら仲間に知らせて、囲んでくる敵。</p>
+<p><strong>やり方</strong>：</p>
+<ul>
+<li><strong>追い方</strong>：相手が機体のどちらにいるかを、右・上・前の 3 つの向きとの内積で出します。相手が真上に来るようにロールしてから、引いて曲がります。本物の戦闘機と同じ曲がり方です。</li>
+<li><strong>知らせ合い</strong>：見つけた敵は、近くの仲間の AI に、相手を知らせます。</li>
+<li><strong>ミサイル</strong>：1 つの相手に向かって飛んでいるミサイルを数えて、多すぎるときや、撃った直後は待ちます。</li>
+</ul>
+<pre class="hljs"><code><div><span class="hljs-type">const</span> <span class="hljs-type">float</span> r = self.<span class="hljs-built_in">GetRight</span>().<span class="hljs-built_in">Dot</span>(dir);     <span class="hljs-comment">// +: 相手は右にいる</span>
+<span class="hljs-type">const</span> <span class="hljs-type">float</span> u = self.<span class="hljs-built_in">GetUp</span>().<span class="hljs-built_in">Dot</span>(dir);        <span class="hljs-comment">// +: 相手は上にいる</span>
+...
+<span class="hljs-comment">// 相手は、機首を軸にして、機体の真上から右回りに何度の所にいるか。ここが 0 になるようにロールする</span>
+<span class="hljs-type">float</span> bank = <span class="hljs-built_in">atan2f</span>(r, u);
+</div></code></pre>
+<pre class="hljs"><code><div><span class="hljs-function"><span class="hljs-type">bool</span> <span class="hljs-title">AIPilot::CanFireMissile</span><span class="hljs-params">(<span class="hljs-type">const</span> Aircraft* target)</span> <span class="hljs-type">const</span>
+</span>{
+	<span class="hljs-keyword">if</span> (m_fireCooldown &gt; <span class="hljs-number">0.0f</span> || target == <span class="hljs-literal">nullptr</span>) <span class="hljs-keyword">return</span> <span class="hljs-literal">false</span>;
+	<span class="hljs-type">int</span>  flying = <span class="hljs-number">0</span>;
+	<span class="hljs-type">bool</span> recent = <span class="hljs-literal">false</span>;
+	<span class="hljs-built_in">QueryGOs</span>&lt;Missile&gt;(<span class="hljs-string">&quot;missile&quot;</span>, [&amp;](Missile* m) {
+		<span class="hljs-keyword">if</span> (!m-&gt;<span class="hljs-built_in">IsFlying</span>() || m-&gt;<span class="hljs-built_in">GetTarget</span>() != target) <span class="hljs-keyword">return</span> <span class="hljs-literal">true</span>;   <span class="hljs-comment">// この相手を狙っていないミサイル（フレアでそれたものも）は、数えない</span>
+		++flying;
+		<span class="hljs-keyword">if</span> (m-&gt;<span class="hljs-built_in">FlightTime</span>() &lt; SALVO_GAP) recent = <span class="hljs-literal">true</span>;
+		<span class="hljs-keyword">return</span> <span class="hljs-literal">true</span>;
+	});
+	<span class="hljs-keyword">return</span> flying &lt; MAX_MISSILES_ON_TARGET &amp;&amp; !recent;
+}
+</div></code></pre>
+<p><strong>工夫と理由</strong>：</p>
+<ul>
+<li>最初は、敵が全部同時にミサイルを撃ってきて、よけられませんでした。そこで、飛んでいる数を見て待つようにしました。</li>
+<li>地面の高さの表を先読みして、山に突っ込まないようにしています。登り切れない壁なら、左右の低いほうへ曲がります。</li>
+</ul>
+<br>
+<h3 id="5-5-表で作る武器と先読みの誘導">5-5. 表で作る武器と、先読みの誘導</h3>
+<p><strong>作ったもの</strong>：性格の違う 4 種類のミサイル。</p>
+<p><strong>やり方</strong>：</p>
+<ul>
+<li>武器の性能を 1 つの表にまとめました（弾の数・ロックできる距離・同時に狙える数・速さ・曲がりやすさ など）。</li>
+<li>ミサイルは、目標が今の向きと速さで飛び続けた場合に「着くころにいる場所」を狙います（先読み）。1 秒に曲がれる角度には上限があり、雲の中では鈍くなります。</li>
+</ul>
+<pre class="hljs"><code><div><span class="hljs-comment">//          名前   弾数  ロック距離  角度  ロック秒 同時 1機に 間隔  { 速さ  曲がり 見失う 寿命 威力 命中距離 }</span>
+{ <span class="hljs-string">L&quot;HMM&quot;</span>,   <span class="hljs-number">4</span>,   <span class="hljs-number">7000.0f</span>, <span class="hljs-number">35.0f</span>, <span class="hljs-number">0.8f</span>,   <span class="hljs-number">1</span>,   <span class="hljs-number">1</span>,  <span class="hljs-number">1.5f</span>, { <span class="hljs-number">1200.0f</span>, <span class="hljs-number">0.85f</span>, <span class="hljs-number">130.0f</span>, <span class="hljs-number">40.0f</span>, <span class="hljs-number">50.0f</span>, <span class="hljs-number">30.0f</span> }, ... },
+{ <span class="hljs-string">L&quot;MLM&quot;</span>,  <span class="hljs-number">16</span>,  <span class="hljs-number">10000.0f</span>, <span class="hljs-number">25.0f</span>, <span class="hljs-number">1.2f</span>,   <span class="hljs-number">4</span>,   <span class="hljs-number">1</span>,  <span class="hljs-number">2.0f</span>, { <span class="hljs-number">1200.0f</span>, <span class="hljs-number">0.40f</span>,  <span class="hljs-number">75.0f</span>, <span class="hljs-number">30.0f</span>, <span class="hljs-number">50.0f</span>, <span class="hljs-number">30.0f</span> }, ... },
+</div></code></pre>
+<pre class="hljs"><code><div><span class="hljs-type">const</span> <span class="hljs-type">float</span> leadTime = util::<span class="hljs-built_in">ClampFloat</span>(dist / m_spec.speed, <span class="hljs-number">0.0f</span>, LEAD_TIME_MAX);
+<span class="hljs-type">const</span> Vector3 aim = m_target-&gt;<span class="hljs-built_in">GetPosition</span>() + m_target-&gt;<span class="hljs-built_in">GetForward</span>() * (m_target-&gt;<span class="hljs-built_in">GetSpeed</span>() * leadTime);
+</div></code></pre>
+<p><strong>工夫と理由</strong>：</p>
+<ul>
+<li>数字を変えるだけで新しい武器が作れるので、調整がしやすくなりました。</li>
+<li>曲がりやすさは、「何もしなければ当たる、急旋回すれば 3〜5 割よけられる」になるよう、計算で試してから決めました。</li>
+</ul>
+<br>
+<h3 id="5-6-画面の流れステートマシン">5-6. 画面の流れ（ステートマシン）</h3>
+<p><strong>作ったもの</strong>：タイトル → ミッション選択 → ブリーフィング → 整備場 → 戦闘 → リザルト、の流れ。場面のあいだには、ボタンを押さずに進むつなぎのロードが、自動で入ります。</p>
+<p><strong>やり方</strong>：</p>
+<ul>
+<li>画面を 1 つずつ「状態」にして、<code>GameLoop</code> が切り替えます。</li>
+<li>どの画面も、自分で次の画面を作りません。<code>RequestScene</code> で頼むだけです。</li>
+<li>つなぎのロードを入れるかどうかは、1 か所で決めます。</li>
+</ul>
+<pre class="hljs"><code><div><span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">GameLoop::RequestScene</span><span class="hljs-params">(SceneId id)</span>
+</span>{
+	<span class="hljs-keyword">if</span> (<span class="hljs-built_in">NeedsTransit</span>(m_fsm.<span class="hljs-built_in">CurrentId</span>(), id)) {
+		m_transitTarget = id;              <span class="hljs-comment">// つなぎのロードが終わったら、ここへ</span>
+		m_fsm.<span class="hljs-built_in">Request</span>(SceneId::Transit);
+	}
+	<span class="hljs-keyword">else</span> {
+		m_fsm.<span class="hljs-built_in">Request</span>(id);
+	}
+}
+</div></code></pre>
+<p><strong>工夫と理由</strong>：</p>
+<ul>
+<li>画面どうしが、お互いを知らずにすみます。新しい画面（整備場・つなぎのロード）を足したときも、ほかの画面を書き換えずにすみました。</li>
+<li>読み込んだ戦闘のデータは、ブリーフィング → 整備場 → 戦闘と受け渡します。だから、整備場から戦闘へは、待ち時間なしで進めます。</li>
+</ul>
+<br>
+<h3 id="5-7-ui-の仕組みと入れ子のメニュー">5-7. UI の仕組みと、入れ子のメニュー</h3>
+<p><strong>作ったもの</strong>：文字・四角・画像を出して、動き・フェード・点滅を「頼むだけ」で動かせる UI の仕組み（<code>UIManager</code>）。</p>
+<p><strong>やり方</strong>：</p>
+<ul>
+<li>部品を足すと、ポインタが返ります。動かしたいときは、行き先・秒数・加減速を渡します。</li>
+<li>動かす係（移動・回転・フェード・拡大・点滅）は、それぞれ別のクラスに分けました。</li>
+</ul>
+<pre class="hljs"><code><div><span class="hljs-comment">// 結果の文字：ポンと大きく出て、ちょうどいい大きさに落ち着く（OutBack）</span>
+<span class="hljs-keyword">auto</span>* text = m_ui.<span class="hljs-built_in">AddText</span>(won ? <span class="hljs-string">L&quot;MISSION COMPLETE&quot;</span> : <span class="hljs-string">L&quot;MISSION FAILED&quot;</span>, <span class="hljs-number">0.0f</span>, TITLE_Y, <span class="hljs-number">0.5f</span>, col);
+text-&gt;<span class="hljs-built_in">SetShadow</span>(<span class="hljs-literal">true</span>, <span class="hljs-number">2.0f</span>, SHADOW);
+m_ui.<span class="hljs-built_in">ScaleTo</span>(text, <span class="hljs-number">2.0f</span>, <span class="hljs-number">0.9f</span>, Ease::OutBack, <span class="hljs-number">0.4f</span>);
+m_ui.<span class="hljs-built_in">FadeTo</span>(text, <span class="hljs-number">1.0f</span>, <span class="hljs-number">0.5f</span>, Ease::OutCubic, <span class="hljs-number">0.4f</span>);
+</div></code></pre>
+<p><strong>工夫と理由</strong>：</p>
+<ul>
+<li>画面ごとの UI は「どこに何を出すか」だけを書けばよくなり、演出をすぐ試せます。</li>
+<li>整備場とポーズのメニューは、親の項目を開くと子の一覧に入れ替わる「入れ子」にしました。項目が増えても、画面が狭くなりません。</li>
+<li>長押しで項目が続けて動く処理（<code>MenuRepeat</code>）は 1 つにまとめ、全部のメニューで同じ手ざわりにしています。</li>
+</ul>
+<br>
+<h3 id="5-8-状況で変わる音と無線の声">5-8. 状況で変わる音と、無線の声</h3>
+<p><strong>作ったもの</strong>：</p>
+<ul>
+<li>敵が遠いときは静かな曲、近づくと戦闘曲、危ないときは緊迫した曲に変わる BGM。</li>
+<li>無線の声が、BGM に消されずに聞こえる仕組み。</li>
+</ul>
+<p><strong>やり方</strong>：</p>
+<ul>
+<li><strong>曲の切り替え</strong>：戦闘曲にする距離（15 km）と、静かな曲に戻す距離（20 km）を分けました。さらに、戻すのは「敵がいない状態が続いたとき」だけです（ヒステリシス）。</li>
+<li><strong>ダッキング</strong>：声を鳴らしたら、その長さの間だけ、BGM と風・エンジンの音を下げます。声の長さは、読み込むときにファイルの大きさから出しておきます。</li>
+</ul>
+<pre class="hljs"><code><div><span class="hljs-keyword">if</span> (<span class="hljs-built_in">TableData</span>()[i].category == snd::Category::Voice) {   <span class="hljs-comment">// 無線の声：鳴っている間、BGM とループの音を下げる</span>
+	m_duckUntil = (std::max)(m_duckUntil, m_time + m_seconds[i]);
+}
+</div></code></pre>
+<p><strong>工夫と理由</strong>：</p>
+<ul>
+<li>距離が 1 つだけだと、境目のあたりで曲が何度も行ったり来たりしました。2 つの距離に分けて、これを止めました。</li>
+<li>「決める係（<code>FlightSound</code>）」と「鳴らす係（<code>SoundManager</code>）」を分けたので、鳴らし方を変えても、決め方には影響しません。</li>
+</ul>
+<br>
+<h3 id="5-9-自作ツールモデルと絵を作るスクリプト">5-9. 自作ツール：モデルと絵を作るスクリプト</h3>
+<p><strong>作ったもの</strong>：整備場の部屋・リザルトの墜落現場・基地の部屋・パイロットの人形・戦闘機・ステージのモデル（tkm）と絵（DDS）を作るスクリプト。</p>
+<p><strong>やり方</strong>：</p>
+<ul>
+<li>PowerShell（重い処理は埋め込みの C#）で、箱・断面・地形の格子から三角形を作り、エンジンの tkm の形式で書き出します。</li>
+<li>三角形の向きは、形の中心から外を向くように並べ直しています。エンジンは、頂点の並びから面の向きを決めるためです。</li>
+<li>できたモデルは、自作の簡単な描画ツールで上・横・斜めから絵にして、ゲームを動かす前に確かめました。</li>
+</ul>
+<img src="sprite/tool_preview.png" alt="自作の描画ツールで出した、味方と敵の戦闘機の確認用の絵">
+<p><strong>工夫と理由</strong>：</p>
+<ul>
+<li>3D ソフトを使わなくても、数字を変えて何度でも作り直せます。</li>
+<li>絵の配置は、上・下・横から見た 3 つの絵に分け、三角形の向きでどれを使うか選びました。迷彩やマークが、決めた位置に乗ります。</li>
+</ul>
+<br>
+<h3 id="5-10-演出タイトルとリザルト">5-10. 演出：タイトルとリザルト</h3>
+<p><strong>作ったもの</strong>：</p>
+<ul>
+<li>タイトルで A を押すと、戦闘機が加速して飛び去り、カメラが真後ろへ回り込んで見送ります。</li>
+<li>リザルトの後ろの場面は、結果で変わります。</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>結果</th>
+<th>後ろの場面</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>クリア</td>
+<td>夕方の空を飛ぶ機体</td>
+</tr>
+<tr>
+<td>墜落</td>
+<td>墜落現場。地面に刺さった残骸から、黒い煙の柱が上がる</td>
+</tr>
+<tr>
+<td>作戦空域から出た</td>
+<td>基地の部屋で、パイロットが反省文を書いている後ろ姿</td>
+</tr>
+<tr>
+<td>撃墜・時間切れ</td>
+<td>机の上の作戦報告書。「未帰還」の判がポンと押される</td>
+</tr>
+</tbody>
+</table>
+<p><strong>やり方</strong>：</p>
+<ul>
+<li>飛び去りは、押した瞬間のカメラの位置を「機体のまわりの角度・距離・高さ」に直します。そこから真後ろへ、なめらかに補間します。</li>
+<li>カメラは、機体より遅く前へ進みます。だから、機体はだんだん遠ざかって見えます。</li>
+</ul>
+<img src="movie/title.gif" alt="タイトルで、戦闘機がジェットの炎を吹いて飛び去る様子">
+<img src="sprite/report.png" alt="撃墜されたときのリザルト。作戦報告書に「未帰還」の判が押される">
+<p><strong>工夫と理由</strong>：</p>
+<ul>
+<li>どのカットの途中で押しても映像が跳ばないように、今のカメラの位置から始めています。</li>
+<li>負けた理由（撃墜・墜落・空域・時間切れ）を記録に残し、リザルトの場面と文字を選んでいます。</li>
+</ul>
+<br>
+<h3 id="5-11-処理の重さを数字で確かめる">5-11. 処理の重さを数字で確かめる</h3>
+<p><strong>作ったもの</strong>：処理ごとにかかった時間を測る仕組み（<code>ProfScope</code>）。</p>
+<p><strong>やり方</strong>：測りたい範囲に <code>ProfScope</code> を 1 行置くと、その範囲の時間が記録されます。</p>
+<pre class="hljs"><code><div>{ <span class="hljs-function">ProfScope <span class="hljs-title">ps</span><span class="hljs-params">(prof::Id::Particles)</span></span>; <span class="hljs-keyword">if</span> (!pauseflag::<span class="hljs-built_in">IsPaused</span>()) m_particles.<span class="hljs-built_in">Update</span>(g_gameTime-&gt;<span class="hljs-built_in">GetFrameDeltaTime</span>()); }
+</div></code></pre>
+<p><strong>工夫と理由</strong>：「重い気がする」ではなく、どこが何ミリ秒かかっているかを見てから直しました。UI の文字を最後にまとめて描くようにしたのも、測った結果からです。</p>
+<br>
+<hr>
+<p><a id="future"></a></p>
+<h2 id="6-今後の実装予定">6. 今後の実装予定</h2>
+<ul>
+<li>新しいステージと戦闘機のモデルの、見た目・読み込み時間・FPS の確認と調整</li>
+<li>町のステージの当たり判定を、細いビルでも取りこぼさないようにする</li>
+<li>改造の使用料と、成績で貰えるクレジットのつり合いの調整</li>
+<li>ミッションの種類を増やす（地上の目標・護衛など）</li>
+<li>（ここに書く）</li>
+</ul>
+<br>
+<hr>
+<p class="footer">BEYOND THE SKY ／ 永田 晄 ／ 河原電子ビジネス専門学校 ゲームクリエイター科</p>
+
+</body>
+</html>
